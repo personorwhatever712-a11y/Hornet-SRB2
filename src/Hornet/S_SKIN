@@ -1,0 +1,33 @@
+# Hornet - SRB2 2.2 character skin
+name = hornet
+realname = Hornet
+hudname = HORNET
+
+# Movement: Knuckles' glide + wall cling/climb give us Drifter's Cloak and
+# Cling Grip for free. Swift Step and the Faydown Cloak double jump are added
+# by Lua/hornet.lua.
+ability = CA_GLIDEANDCLIMB
+ability2 = CA2_NONE
+actionspd = 28
+normalspeed = 40
+runspeed = 28
+thrustfactor = 6
+accelstart = 128
+acceleration = 48
+jumpfactor = 1.05
+
+# She never curls into a spin ball.
+nojumpspin = true
+nojumpdamage = true
+
+# Hitbox and feel
+radius = 14
+height = 40
+spinheight = 24
+camerascale = 0.9
+
+# Colours: the cloak is red
+startcolor = 96
+prefcolor = Ruby
+prefoppositecolor = Slate
+supercolor = Red

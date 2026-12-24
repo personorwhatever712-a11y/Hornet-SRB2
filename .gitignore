@@ -1,0 +1,13 @@
+# Local Silksong asset dumps. They stay on the device; only the curated frames
+# in assets/frames are needed for the build.
+/Hornet/
+/Inventory & UI/
+/Particles And Effects/
+
+# Build output
+/dist/
+
+# Audio dumps, handled in the audio milestone
+*.mp3
+*.ogg
+*.wav

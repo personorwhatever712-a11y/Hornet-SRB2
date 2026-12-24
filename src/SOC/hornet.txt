@@ -1,0 +1,12 @@
+Character
+SkinName = hornet
+DisplayName = Hornet
+TagTextColor = SKINCOLOR_RUBY
+TagOutlineColor = SKINCOLOR_WHITE
+OppositeColor = SKINCOLOR_SLATE
+PlayerText = ^1Hornet^0, princess-protector of Hallownest's ruins, brought to Pharloom with needle in hand.
+
+^7Movement:^0 Speedy run, then hold Spin while running to break into a Swift Step sprint. Press Jump in mid-air to double jump with the Faydown Cloak, and hold Jump while falling to glide. Press Jump into a wall to cling and climb it.
+
+^7Tip:^0 Hold Jump to glide down safely, then press Jump again while falling for the double jump.
+#
