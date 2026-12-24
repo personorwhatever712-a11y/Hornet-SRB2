@@ -68,15 +68,30 @@ def main() -> None:
     with zipfile.ZipFile(pk3, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         # S_SKIN must come before the character's sprites
         z.writestr("Hornet/S_SKIN", (SRC / "Hornet" / "S_SKIN").read_bytes())
+        canvas_frames = []
         for name, filename, height in SPRITES:
             canvas = render(FRAMES / filename, height)
+            canvas_frames.append(canvas)
             buf = io.BytesIO()
             canvas.save(buf, format="PNG", optimize=True)
             z.writestr(f"Hornet/{name}.png", buf.getvalue())
         z.writestr("Lua/hornet.lua", (SRC / "Lua" / "hornet.lua").read_bytes())
         z.writestr("SOC/hornet.txt", (SRC / "SOC" / "hornet.txt").read_bytes())
 
+    make_preview(canvas_frames)
     print(f"built {pk3} ({pk3.stat().st_size} bytes)")
+
+
+def make_preview(frames: list[Image.Image]) -> None:
+    """Contact sheet of every sprite frame, for checking the build at a glance."""
+    cols = 6
+    rows = (len(frames) + cols - 1) // cols
+    sheet = Image.new("RGBA", (cols * SPRITE_W, rows * SPRITE_H), (32, 32, 48, 255))
+    for i, frame in enumerate(frames):
+        x = (i % cols) * SPRITE_W
+        y = (i // cols) * SPRITE_H
+        sheet.paste(frame, (x, y), frame)
+    sheet.save(DIST / "preview.png", optimize=True)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@
 
 # Build output
 /dist/
+/HornetSRB2.pk3
 
 # Audio dumps, handled in the audio milestone
 *.mp3
